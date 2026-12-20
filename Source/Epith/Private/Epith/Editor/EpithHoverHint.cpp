@@ -158,16 +158,16 @@ void FEpithHoverHint::Show(const TSharedRef<SLevelViewport>& Viewport)
 	}
 
 	// Built fresh each time, so the slot reads the cursor position from this hint (it outlives the canvas slot)
-	TWeakPtr<FEpithHoverHint> WeakThis = AsShared();
+	TWeakPtr<FEpithHoverHint> _WeakThis = AsShared();
 
 	Canvas->ClearChildren();
 	Canvas->AddSlot()
 	.Anchors(FAnchors(0, 0))
 	.Alignment(FVector2D(0, 0))
 	.AutoSize(true)
-	.Offset_Lambda([WeakThis]()
+	.Offset_Lambda([_WeakThis]()
 	{
-		TSharedPtr<FEpithHoverHint> Pinned = WeakThis.Pin();
+		TSharedPtr<FEpithHoverHint> Pinned = _WeakThis.Pin();
 		// Below and to the right of the arrow, like a tooltip
 		return Pinned.IsValid() ? FMargin(Pinned->LocalCursor.X + 14, Pinned->LocalCursor.Y + 20, 0, 0) : FMargin(0);
 	})
