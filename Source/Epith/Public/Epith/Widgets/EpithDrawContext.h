@@ -114,6 +114,9 @@ public:
 	virtual void BeginSlot(const TInstancedStruct<FEpithWindowElement>& Slot) {}
 	virtual void EndSlot() {}
 
+	/** Selects a slot drawn in the current layout (filled or empty), showing its settings: a Tabbed Group's tab was clicked. */
+	virtual void SelectSlot(TInstancedStruct<FEpithWindowElement>& Slot) {}
+
 	/** A slot with nothing in it yet: a dashed box with a menu to choose what goes in it. */
 	virtual TSharedRef<SWidget> MakeEmptySlot(TInstancedStruct<FEpithWindowElement>& Slot, const FEpithSlotActions& Actions) = 0;
 

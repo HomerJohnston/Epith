@@ -6,7 +6,7 @@
 
 /**
  * An 8 px gap (plus 4 px either side) between the slots of a Vertical or Horizontal Group, optionally filled as a bar. Only
- * allowed in those two groups. (Called "Spacer" until it was renamed; old assets are redirected, see Config/DefaultEpith.ini.)
+ * allowed in those two groups.
  */
 USTRUCT(DisplayName = "Divider")
 struct FEpithWindowElement_Divider : public FEpithWindowElement

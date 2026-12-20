@@ -17,6 +17,9 @@ TSharedPtr<SWidget> FEpithWindowElement_TabbedGroup::Draw(const FEpithDrawContex
 	TArray<FText> Tabs;
 	TArray<TSharedRef<SWidget>> Panes;
 
+	// Which slot each tab shows (slots that draw nothing get no tab)
+	TArray<int32> TabSlotIndices;
+
 	for (int32 i = 0; i < Slots.Num(); ++i)
 	{
 		FText TabText = FText::FromString(Slots[i].TabName);
@@ -37,6 +40,7 @@ TSharedPtr<SWidget> FEpithWindowElement_TabbedGroup::Draw(const FEpithDrawContex
 
 		Tabs.Add(TabText);
 		Panes.Add(PaneWidget.ToSharedRef());
+		TabSlotIndices.Add(i);
 	}
 
 	// Designer: an add button to the right of the tabs (or on its own while there are no tabs yet)
@@ -73,6 +77,26 @@ TSharedPtr<SWidget> FEpithWindowElement_TabbedGroup::Draw(const FEpithDrawContex
 		TWeakPtr<FEpithViewState> WeakViewState = Context.ViewState;
 		const int32* SavedIndex = Context.ViewState.IsValid() ? Context.ViewState->TabIndices.Find(StateKey) : nullptr;
 
+		// Designer: clicking a tab selects its slot, so its Tab Name (and whatever is in it) shows in the ELEMENT pane, even for
+		// a tab with nothing in it yet. The slot data stays put until the designer redraws.
+		TFunction<void(uint8)> OnTabClicked;
+
+		if (Context.IsDesigning())
+		{
+			// Weak: the designer owns this widget
+			TWeakPtr<IEpithDesigner> WeakDesigner = Context.Designer;
+
+			OnTabClicked = [WeakDesigner, SlotsPtr = &MutableSlots, TabSlotIndices](uint8 TabIndex)
+			{
+				TSharedPtr<IEpithDesigner> Designer = WeakDesigner.Pin();
+
+				if (Designer.IsValid() && TabSlotIndices.IsValidIndex(TabIndex) && SlotsPtr->IsValidIndex(TabSlotIndices[TabIndex]))
+				{
+					Designer->SelectSlot((*SlotsPtr)[TabSlotIndices[TabIndex]].Element);
+				}
+			};
+		}
+
 		return SNew(SEpithTabbedPane)
 			.Border(Border)
 			.InitialIndex(SavedIndex ? static_cast<uint8>(FMath::Clamp(*SavedIndex, 0, 255)) : 0)
@@ -83,6 +107,7 @@ TSharedPtr<SWidget> FEpithWindowElement_TabbedGroup::Draw(const FEpithDrawContex
 					ViewState->TabIndices.Add(StateKey, NewIndex);
 				}
 			})
+			.OnTabClicked(OnTabClicked)
 			.Tabs(Tabs)
 			.Panes(Panes)
 			.TabBarExtra(TabBarExtra);

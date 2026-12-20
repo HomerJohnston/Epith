@@ -66,6 +66,7 @@ public:
 	TSharedRef<SWidget> MakeInsertDivider(bool bRunsHorizontally, const FText& ToolTip, FEpithMakeSlot InsertSlot, const FEpithInsertPosition& Position, const FEpithDividerResize& Resize) override;
 	void BeginSlot(const TInstancedStruct<FEpithWindowElement>& Slot) override;
 	void EndSlot() override;
+	void SelectSlot(TInstancedStruct<FEpithWindowElement>& Slot) override;
 
 	/** Any Blueprint finished compiling: redraw, relisting the Properties pane's list. */
 	void OnBlueprintCompiled();

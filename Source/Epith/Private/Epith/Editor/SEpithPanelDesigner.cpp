@@ -18,7 +18,7 @@
 #include "Epith/Widgets/EpithWindowElement_Property.h"
 #include "Epith/Widgets/EpithWindowElement_SpecialControl.h"
 #include "Epith/Widgets/EpithWindowElement_Divider.h"
-#include "Epith/Widgets/EpithWindowElement_EmptySpace.h"
+#include "Epith/Widgets/EpithWindowElement_Spacer.h"
 #include "Epith/Widgets/EpithWindowElement_TabbedGroup.h"
 #include "Epith/Widgets/EpithWindowElement_VerticalGroup.h"
 #include "Framework/Application/IMenu.h"
@@ -70,7 +70,7 @@ namespace EpithDesigner
 			FEpithWindowElement_Property::StaticStruct(),
 			FEpithWindowElement_SpecialControl::StaticStruct(),
 			FEpithWindowElement_Divider::StaticStruct(),
-			FEpithWindowElement_EmptySpace::StaticStruct(),
+			FEpithWindowElement_Spacer::StaticStruct(),
 		};
 
 		return Types;
@@ -88,7 +88,7 @@ namespace EpithDesigner
 			{ FEpithWindowElement_Property::StaticStruct(),			TEXT("Epith.ElementIcon.Property") },
 			{ FEpithWindowElement_SpecialControl::StaticStruct(),	TEXT("Epith.ElementIcon.SpecialControl") },
 			{ FEpithWindowElement_Divider::StaticStruct(),			TEXT("Epith.ElementIcon.Divider") },
-			{ FEpithWindowElement_EmptySpace::StaticStruct(),		TEXT("Epith.ElementIcon.Spacer") },
+			{ FEpithWindowElement_Spacer::StaticStruct(),		TEXT("Epith.ElementIcon.Spacer") },
 		};
 
 		const FName* IconName = IconNames.Find(Type);
@@ -2197,6 +2197,11 @@ void SEpithPanelDesigner::Select(TInstancedStruct<FEpithWindowElement>* Slot)
 	{
 		ElementDetails->SetSelection(SelectedSlot, Drawn ? Drawn->SlotStruct : nullptr, Drawn ? Drawn->SlotMemory : nullptr);
 	}
+}
+
+void SEpithPanelDesigner::SelectSlot(TInstancedStruct<FEpithWindowElement>& Slot)
+{
+	Select(&Slot);
 }
 
 void SEpithPanelDesigner::UpdateSelection()

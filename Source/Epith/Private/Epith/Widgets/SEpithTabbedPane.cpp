@@ -19,11 +19,14 @@ void SEpithTabbedPane::Construct(const FArguments& InArgs)
 
 	CurrentIndex = Count > 0 ? FMath::Min<uint8>(InArgs._InitialIndex, Count - 1) : 0;
 	OnTabChanged = InArgs._OnTabChanged;
+	OnTabClicked = InArgs._OnTabClicked;
 
 	TSharedRef<SSegmentedControl<uint8>> TabBox = SNew(SSegmentedControl<uint8>)
 		.Style(FEpithStyle::Get(), EpithStyles.SegmentedControlStyle_Tab)
 		.Value(this, &SEpithTabbedPane::Value_Tab)
 		.OnValueChanged(this, &SEpithTabbedPane::OnValueChanged_Tab);
+
+	TabBar = TabBox;
 
 	TSharedRef<SWidgetSwitcher> Panes = SNew(SWidgetSwitcher)
 		.WidgetIndex(this, &SEpithTabbedPane::WidgetIndex_TabPane);
@@ -100,6 +103,26 @@ void SEpithTabbedPane::OnValueChanged_Tab(uint8 NewIndex)
 	{
 		OnTabChanged(NewIndex);
 	}
+
+	if (OnTabClicked)
+	{
+		OnTabClicked(NewIndex);
+	}
+}
+
+FReply SEpithTabbedPane::OnPreviewMouseButtonDown(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
+{
+	// The tab control only reports a click that switches tabs, not one on the tab already showing. So a press anywhere on
+	// the tab bar counts as a click on the current tab; if it turns out to switch tabs, OnValueChanged_Tab reports the new one
+	// right after.
+	if (OnTabClicked && TabBar.IsValid() && MouseEvent.GetEffectingButton() == EKeys::LeftMouseButton
+		&& TabBar->GetTickSpaceGeometry().IsUnderLocation(MouseEvent.GetScreenSpacePosition()))
+	{
+		OnTabClicked(CurrentIndex);
+	}
+
+	// Never handled here: the tab buttons still get the click
+	return FReply::Unhandled();
 }
 
 int SEpithTabbedPane::WidgetIndex_TabPane() const
