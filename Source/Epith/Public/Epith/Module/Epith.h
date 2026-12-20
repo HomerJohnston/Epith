@@ -3,9 +3,3 @@
 #pragma once
 
 #include "AssetDefinition.h"
-
-/** Content Browser category that Epith assets are listed under. */
-struct FEpithAssetCategoryPaths : EAssetCategoryPaths
-{
-	static FAssetCategoryPath Epith;
-};

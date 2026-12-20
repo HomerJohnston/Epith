@@ -137,12 +137,13 @@ public:
 
 	FText GetAssetDisplayName() const override
 	{
-		return INVTEXT("Epith Panels");
+		return INVTEXT("Epith Panel Definition");
 	}
 
 	TConstArrayView<FAssetCategoryPath> GetAssetCategories() const override
 	{
-		static const auto Categories = { FEpithAssetCategoryPaths::Epith };
+		// Listed under the Content Browser's own Miscellaneous menu, not a category of Epith's
+		static const auto Categories = { EAssetCategoryPaths::Misc };
 
 		return Categories;
 	}

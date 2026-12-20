@@ -11,8 +11,6 @@
 
 #define LOCTEXT_NAMESPACE "FEpithModule"
 
-FAssetCategoryPath FEpithAssetCategoryPaths::Epith(LOCTEXT("Epith", "Epith"));
-
 void FEpithModule::StartupModule()
 {
 	// Renamed types. Saved panel definitions still refer to the old names; this lets them load.
